@@ -1,0 +1,23 @@
+docker exec -it redpanda rpk topic consume orders -n 10
+//reads last messages from orders
+
+docker exec -it redpanda rpk topic describe orders
+
+👉 You’ll see:
+partitions
+offsets
+high watermark
+This tells you: how much data is actually inside Kafka
+
+docker exec -it redpanda rpk topic list
+
+docker exec -it redpanda rpk group describe order-group
+
+👉 This is gold. You’ll see:
+current offset
+lag
+which consumer is reading which partition
+
+Delete msgs :  
+docker exec -it redpanda rpk topic delete orders
+docker exec -it redpanda rpk topic create orders
